@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telugu AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#182943;text-align:center}
+header h1{color:#f5c66b;margin:0}
+header p{color:#cbd5e1}
+main{max-width:900px;margin:25px auto;padding:15px}
+.card{background:#1b2b42;padding:22px;border-radius:15px;margin-bottom:18px}
+h2{color:#f5c66b}
+label{display:block;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #52647b;border-radius:8px;background:#101827;color:white;font-size:16px}
+textarea{min-height:130px;resize:vertical}
+button{background:#e9b957;color:#172033;border:0;border-radius:8px;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#ffd77e}
+.result{white-space:pre-wrap;line-height:1.8;color:#dbeafe}
+footer{text-align:center;color:#94a3b8;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 TELUGU AI STUDIO</h1>
+<p>మన సొంత YouTube Video Maker</p>
+</header>
+
+<main>
+<div class="card">
+<h2>📝 AI Story Studio</h2>
+
+<label>మీ వీడియో అంశం</label>
+<input id="topic" placeholder="ఉదా: శ్రీకృష్ణుడి బాల్య లీలలు">
+
+<label>వీడియో నిడివి</label>
+<select id="duration">
+<option>5 నిమిషాలు</option>
+<option>7 నిమిషాలు</option>
+<option>10 నిమిషాలు</option>
+</select>
+
+<label>వాయిస్ ఎంపిక</label>
+<select id="voice">
+<option>తెలుగు పురుష వాయిస్</option>
+<option>తెలుగు మహిళ వాయిస్</option>
+</select>
+
+<button onclick="makeStory()">కథ తయారు చేయండి</button>
+<div id="result" class="result"></div>
+</div>
+
+<div class="card">
+<h2>🎙️ Voice Studio</h2>
+<p>పురుషుడు మరియు మహిళ వాయిస్‌ల కోసం ప్రత్యేక విభాగం.</p>
+<p>తదుపరి దశలో తెలుగు వాయిస్ జనరేటర్ కలుపుతాం.</p>
+</div>
+
+<div class="card">
+<h2>🖼️ Image Studio</h2>
+<p>మీ కథకు సరిపోయే చిత్రాలను తదుపరి దశలో జోడిస్తాం.</p>
+</div>
+
+<div class="card">
+<h2>🎥 Video Maker</h2>
+<p>కథ, వాయిస్, చిత్రాలు కలిపి MP4 వీడియో తయారు చేస్తాం.</p>
+</div>
+</main>
+
+<footer>My Telugu AI Studio | Created by Me</footer>
+
+<script>
+function makeStory(){
+const topic=document.getElementById("topic").value.trim();
+const duration=document.getElementById("duration").value;
+const voice=document.getElementById("voice").value;
+if(!topic){
+alert("దయచేసి వీడియో అంశం నమోదు చేయండి");
+return;
+}
+document.getElementById("result").textContent=
+"మీ వీడియో అంశం: "+topic+
+"\nనిడివి: "+duration+
+"\nవాయిస్: "+voice+
+"\n\nమీ వీడియో ప్రాజెక్ట్ సిద్ధమైంది!"+
+"\n\nగమనిక: ఇది మొదటి డెమో వెర్షన్. నిజమైన AI కథ తయారీని తదుపరి దశలో కలుపుతాం.";
+}
+</script>
+
+</body>
+</html>

@@ -15,11 +15,12 @@ main{max-width:900px;margin:25px auto;padding:15px}
 .card{background:#1b2b42;padding:22px;border-radius:15px;margin-bottom:18px}
 h2{color:#f5c66b}
 label{display:block;margin:15px 0 7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #52647b;border-radius:8px;background:#101827;color:white;font-size:16px}
-textarea{min-height:130px;resize:vertical}
+input,select{width:100%;padding:13px;border:1px solid #52647b;border-radius:8px;background:#101827;color:white;font-size:16px}
 button{background:#e9b957;color:#172033;border:0;border-radius:8px;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:15px}
 button:hover{background:#ffd77e}
-.result{white-space:pre-wrap;line-height:1.8;color:#dbeafe}
+button:disabled{opacity:.6;cursor:wait}
+.result{white-space:pre-wrap;line-height:1.8;color:#dbeafe;margin-top:18px}
+.status{color:#f5c66b;margin-top:12px}
 footer{text-align:center;color:#94a3b8;padding:25px}
 </style>
 </head>
@@ -50,7 +51,9 @@ footer{text-align:center;color:#94a3b8;padding:25px}
 <option>తెలుగు మహిళ వాయిస్</option>
 </select>
 
-<button onclick="makeStory()">కథ తయారు చేయండి</button>
+<button id="generateBtn" onclick="makeStory()">కథ తయారు చేయండి</button>
+
+<div id="status" class="status"></div>
 <div id="result" class="result"></div>
 </div>
 
@@ -74,20 +77,73 @@ footer{text-align:center;color:#94a3b8;padding:25px}
 <footer>My Telugu AI Studio | Created by Me</footer>
 
 <script>
-function makeStory(){
-const topic=document.getElementById("topic").value.trim();
-const duration=document.getElementById("duration").value;
-const voice=document.getElementById("voice").value;
+const API_URL = "https://telugu-ai-api.kodithalarakesh.workers.dev/";
+
+async function makeStory(){
+
+const topic = document.getElementById("topic").value.trim();
+const duration = document.getElementById("duration").value;
+const voice = document.getElementById("voice").value;
+
+const result = document.getElementById("result");
+const status = document.getElementById("status");
+const button = document.getElementById("generateBtn");
+
 if(!topic){
 alert("దయచేసి వీడియో అంశం నమోదు చేయండి");
 return;
 }
-document.getElementById("result").textContent=
-"మీ వీడియో అంశం: "+topic+
-"\nనిడివి: "+duration+
-"\nవాయిస్: "+voice+
-"\n\nమీ వీడియో ప్రాజెక్ట్ సిద్ధమైంది!"+
-"\n\nగమనిక: ఇది మొదటి డెమో వెర్షన్. నిజమైన AI కథ తయారీని తదుపరి దశలో కలుపుతాం.";
+
+result.textContent = "";
+status.textContent = "⏳ మీ తెలుగు కథ తయారవుతోంది... దయచేసి వేచి ఉండండి.";
+button.disabled = true;
+button.textContent = "కథ తయారవుతోంది...";
+
+try{
+
+const response = await fetch(API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+topic:topic,
+duration:duration
+})
+});
+
+const data = await response.json();
+
+if(!response.ok || !data.success){
+throw new Error(data.error || "కథ తయారు చేయలేకపోయింది");
+}
+
+if(!data.story){
+throw new Error("API నుంచి కథ అందలేదు");
+}
+
+status.textContent = "✅ మీ AI కథ విజయవంతంగా తయారైంది!";
+result.textContent =
+"విషయం: " + topic +
+"\nనిడివి: " + duration +
+"\nవాయిస్ ఎంపిక: " + voice +
+"\n\n" + data.story;
+
+}catch(error){
+
+status.textContent = "❌ కథ తయారీలో సమస్య వచ్చింది.";
+result.textContent =
+"వివరాలు: " + error.message +
+"\n\nదయచేసి మళ్ళీ ప్రయత్నించండి. సమస్య కొనసాగితే API Worker ను తనిఖీ చేయాలి.";
+
+console.error("AI Story Error:",error);
+
+}finally{
+
+button.disabled = false;
+button.textContent = "కథ తయారు చేయండి";
+
+}
 }
 </script>
 
